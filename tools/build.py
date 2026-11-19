@@ -1,4 +1,4 @@
-import os, sys, glob, hashlib, re
+import os, sys, glob, hashlib, re, json, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import legal as L
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -74,15 +74,49 @@ def DISC(): return f'<div class="disc">{I("shield")}<div><strong>Independent ser
 def rv(d=0, extra=''): return f'class="rv {extra}" style="--d:{d}"'
 
 FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap'
-CSSV = hashlib.md5(open('assets/style.css','rb').read() + open('assets/app.js','rb').read()).hexdigest()[:8]
+CSSV = hashlib.md5(open('assets/style.css','rb').read() + open('assets/responsive.css','rb').read() + open('assets/app.js','rb').read()).hexdigest()[:8]
+SITE_URL = 'https://localinternet.online'
+GTAG_ID = 'AW-18475082926'
+TODAY = datetime.date.today().isoformat()
+GTAG = ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
+        "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});"
+        "try{if(localStorage.getItem('li_cookie')==='y')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'})}catch(e){}"
+        "gtag('js',new Date());gtag('config','" + GTAG_ID + "');</script>"
+        '<script async src="https://www.googletagmanager.com/gtag/js?id=' + GTAG_ID + '"></script>')
+def canon(fn): return SITE_URL + '/' if fn == 'index.html' else f'{SITE_URL}/{fn}'
+def strip_tags(t): return re.sub(r'<[^>]+>', '', t).replace('&amp;', '&')
+def ld_json(fn, title, desc):
+    org = {'@type': 'Organization', '@id': SITE_URL + '/#org', 'name': 'LocalInternet.online', 'legalName': OWNER, 'url': SITE_URL + '/',
+           'logo': SITE_URL + '/assets/icon-512.png', 'telephone': '+1-888-710-5991', 'email': EM,
+           'description': 'Independent internet advisory service. Not an ISP; no provider affiliations.',
+           'address': {'@type': 'PostalAddress', 'streetAddress': '534 Mono St', 'addressLocality': 'Manteca', 'addressRegion': 'CA', 'postalCode': '95337-9051', 'addressCountry': 'US'},
+           'contactPoint': {'@type': 'ContactPoint', 'telephone': '+1-888-710-5991', 'contactType': 'customer service', 'areaServed': 'US', 'availableLanguage': 'English'}}
+    site = {'@type': 'WebSite', '@id': SITE_URL + '/#website', 'url': SITE_URL + '/', 'name': 'LocalInternet.online', 'publisher': {'@id': SITE_URL + '/#org'}, 'inLanguage': 'en-US'}
+    g = [org, site, {'@type': 'WebPage', '@id': canon(fn) + '#page', 'url': canon(fn), 'name': title, 'description': desc, 'isPartOf': {'@id': SITE_URL + '/#website'}, 'about': {'@id': SITE_URL + '/#org'}, 'inLanguage': 'en-US'}]
+    if fn != 'index.html':
+        g.append({'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE_URL + '/'}, {'@type': 'ListItem', 'position': 2, 'name': title.split(' | ')[0], 'item': canon(fn)}]})
+    if fn in ('index.html', 'faq.html'):
+        g.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(a)}} for q, a in FAQ]})
+    return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False, separators=(',', ':'))
+def head(fn, title, desc):
+    robots = 'noindex,follow' if fn == '404.html' else 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
+    base = '<base href="/">' if fn == '404.html' else ''
+    return f'''<meta charset="utf-8">{base}<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{GTAG}
+<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon(fn)}"><meta name="robots" content="{robots}">
+<link rel="alternate" hreflang="en-us" href="{canon(fn)}"><meta name="author" content="{OWNER}"><meta name="theme-color" content="#05060f"><meta name="color-scheme" content="dark">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{canon(fn)}"><meta property="og:site_name" content="LocalInternet.online"><meta property="og:locale" content="en_US">
+<meta property="og:image" content="{SITE_URL}/assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="LocalInternet.online: independent internet advisory">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{SITE_URL}/assets/og-image.png">
+<script type="application/ld+json">{ld_json(fn, title, desc)}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">'''
 def page(fn, title, desc, body, nav_on=''):
+    if len(desc) < 70: desc = desc.rstrip('.') + '. Independent advice from LocalInternet.online, operated by STREAMLINX LLC.'
+    desc = desc.replace('"', '&quot;')
     nav = ''.join(f'<li><a href="{h}"{" class=on" if h==nav_on else ""}>{t}</a></li>' for h, t in NAV)
     leg = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in LEGAL)
-    open(fn, 'w').write(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="https://localinternet.online/{fn}">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta name="theme-color" content="#05060f">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"LocalInternet.online","legalName":"STREAMLINX LLC","url":"https://localinternet.online","telephone":"+1-888-710-5991","description":"Independent internet advisory service. Not an ISP; no provider affiliations."}}</script>
-<link rel="icon" href="assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    open(fn, 'w').write(f'''<!doctype html><html lang="en"><head>{head(fn, title, desc)}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="{FONTS}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="{FONTS}"></noscript>
 <link rel="stylesheet" href="assets/style.min.css?v={CSSV}"><script>document.documentElement.classList.add('js')</script></head><body>
 {SPRITE}<a class="skip" href="#main">Skip to content</a>
@@ -188,7 +222,7 @@ radar = '''<div class="radar"><svg viewBox="0 0 300 300"><defs><linearGradient i
 <path class="sweep" d="M150 150L290 150A140 140 0 0 0 250 51z" fill="url(#sw)"/>
 <g fill="#5dffb0"><circle cx="205" cy="100" r="5"/><circle cx="95" cy="190" r="5"/><circle cx="215" cy="205" r="5"/></g>
 <svg x="130" y="126" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><use href="#i-pin"/></svg></svg></div>'''
-why = f'''<section><div class="wrap grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center"><div class="rv l">{radar}</div><div class="rv r"><span class="eyebrow">Why LocalInternet</span><h2>Options that match <span class="grad">your address.</span></h2>
+why = f'''<section><div class="wrap why"><div class="rv l">{radar}</div><div class="rv r"><span class="eyebrow">Why LocalInternet</span><h2>Options that match <span class="grad">your address.</span></h2>
 <p class="sub">Internet availability changes street by street. We check what actually serves you instead of showing one company's offer.</p>
 <ul class="ul"><li>{I("check")}Compare more than one provider and technology</li><li>{I("check")}Personal help in plain language from a real person</li><li>{I("check")}Location-based availability, confirmed address by address</li><li>{I("check")}Support from first question through enrollment</li></ul></div></div></section>'''
 
@@ -258,15 +292,60 @@ open('assets/logos/localinternet-logo-light.svg', 'w').write(lockup(1, False))
 
 open('assets/favicon.svg', 'w').write(icon_svg(LOGO_N).replace('width="256" height="256"', ''))
 PAGES = [p for p in os.listdir('.') if p.endswith('.html') and p != '404.html']
-open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>https://localinternet.online/{"" if p=="index.html" else p}</loc></url>' for p in sorted(PAGES)) + '</urlset>')
-open('robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: https://localinternet.online/sitemap.xml\n')
+PRIO = {'index.html': ('1.0', 'weekly'), 'contact.html': ('0.9', 'monthly'), 'residential.html': ('0.9', 'monthly'), 'business.html': ('0.9', 'monthly')}
+def prio(p):
+    if p in PRIO: return PRIO[p]
+    if p in LEGAL_FILES: return ('0.3', 'yearly')
+    return ('0.7', 'monthly')
+LEGAL_FILES = {h for h, _ in LEGAL}
+open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
+    f'<url><loc>{canon(p)}</loc><lastmod>{TODAY}</lastmod><changefreq>{prio(p)[1]}</changefreq><priority>{prio(p)[0]}</priority></url>\n' for p in sorted(PAGES, key=lambda x: (x != 'index.html', x))) + '</urlset>\n')
+open('robots.txt', 'w').write("""# robots.txt for https://localinternet.online
+# Google Ads crawlers ignore the wildcard group, so they are named explicitly.
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: *
+Allow: /
+Disallow: /tools/
+Disallow: /404.html
+
+Sitemap: https://localinternet.online/sitemap.xml
+""")
+open('humans.txt', 'w').write(f"/* TEAM */\nOwner: {OWNER}\nSite: LocalInternet.online\nLocation: Manteca, California, USA\n\n/* SITE */\nLast update: {TODAY}\nStandards: HTML5, CSS3, WCAG 2.1 AA (goal)\n")
+os.makedirs('.well-known', exist_ok=True)
+open('.well-known/security.txt', 'w').write(f"Contact: mailto:{EM}\nExpires: 2027-11-19T00:00:00.000Z\nPreferred-Languages: en\nCanonical: {SITE_URL}/.well-known/security.txt\n")
+open('site.webmanifest', 'w').write(json.dumps({'name': 'LocalInternet.online', 'short_name': 'LocalInternet', 'description': 'Independent internet advisory service.', 'start_url': '/', 'scope': '/', 'display': 'standalone', 'background_color': '#05060f', 'theme_color': '#05060f', 'lang': 'en-US',
+    'icons': [{'src': '/assets/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/assets/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}, {'src': '/assets/favicon.svg', 'sizes': 'any', 'type': 'image/svg+xml'}]}, indent=1))
+def _mk(n, sz): return MARKS[n][2].replace('#G', '#g')
+_defs = '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset=".55" stop-color="#22d3ee"/><stop offset="1" stop-color="#5dffb0"/></linearGradient><radialGradient id="b1"><stop offset="0" stop-color="#7c5cff" stop-opacity=".55"/><stop offset="1" stop-color="#7c5cff" stop-opacity="0"/></radialGradient><radialGradient id="b2"><stop offset="0" stop-color="#22d3ee" stop-opacity=".45"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs>'
+open('assets/og-image.svg', 'w').write(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">{_defs}<rect width="1200" height="630" fill="#05060f"/><circle cx="180" cy="80" r="420" fill="url(#b1)"/><circle cx="1080" cy="560" r="440" fill="url(#b2)"/>
+<g transform="translate(80 90) scale(3.2)">{_mk(1, 0)}</g><text x="80" y="330" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="78" fill="#ffffff">LocalInternet<tspan fill="#22d3ee" font-weight="400">.online</tspan></text>
+<text x="80" y="410" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="48" fill="#cfd6f7">Better internet starts closer.</text><text x="80" y="480" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#9aa3c7">Independent support · Not an ISP · No provider affiliations</text>
+<rect x="80" y="520" width="440" height="64" rx="32" fill="url(#g)"/><text x="300" y="562" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="30" fill="#05060f">Call (888) 710-5991</text></svg>''')
+open('assets/app-icon.svg', 'w').write(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">{_defs}<rect width="512" height="512" fill="#0b0d1f"/><circle cx="256" cy="256" r="230" fill="url(#b1)"/><g transform="translate(96 96) scale(8)">{_mk(1, 0)}</g></svg>''')
 
 def minify_css(t):
     t = re.sub(r'/\*.*?\*/', '', t, flags=re.S)
     t = re.sub(r'\s+', ' ', t)
     t = re.sub(r' ?([{};,>]) ?', r'\1', t)
     return t.replace(';}', '}')
-open('assets/style.min.css', 'w').write(minify_css(open('assets/style.css').read()))
+open('assets/style.min.css', 'w').write(minify_css(open('assets/style.css').read() + open('assets/responsive.css').read()))
 open('.htaccess', 'w').write("""# Compression and caching (Apache)
 <IfModule mod_deflate.c>
 AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml

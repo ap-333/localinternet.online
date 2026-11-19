@@ -1,3 +1,26 @@
+# robots.txt for https://localinternet.online
+# Google Ads crawlers ignore the wildcard group, so they are named explicitly.
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 User-agent: *
 Allow: /
+Disallow: /tools/
+Disallow: /404.html
+
 Sitemap: https://localinternet.online/sitemap.xml

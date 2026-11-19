@@ -27,7 +27,7 @@ const body=`Name: ${d.get('name')}\nPhone: ${d.get('phone')}\nAddress: ${d.get('
 location.href='mailto:info@localinternet.online?subject='+encodeURIComponent('Availability request')+'&body='+encodeURIComponent(body);$('.ok',f).style.display='block'});
 const z=new URLSearchParams(location.search).get('zip');if(z&&$('#zip'))$('#zip').value=z.replace(/\D/g,'').slice(0,5);
 // cookie
-try{const c=$('#cookie');if(c){if(!localStorage.getItem('li_cookie'))setTimeout(()=>c.hidden=false,1200);c.addEventListener('click',e=>{const v=e.target.dataset.c;if(v){localStorage.setItem('li_cookie',v);c.hidden=true}})}}catch(e){}
+try{const c=$('#cookie');if(c){if(!localStorage.getItem('li_cookie'))setTimeout(()=>c.hidden=false,1200);c.addEventListener('click',e=>{const v=e.target.dataset.c;if(v){localStorage.setItem('li_cookie',v);c.hidden=true;if(v==='y'&&window.gtag)gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'})}})}}catch(e){}
 // lazy-load the availability pop-up (css + js) only on marketing pages, when the browser is idle
 if(!/contact|privacy|terms|disclosure|cookie|telephone|accessibility|404|logo/.test(location.pathname)){
  const load=()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='assets/popup.css';document.head.appendChild(l);const s=document.createElement('script');s.src='assets/popup.js';document.body.appendChild(s)};

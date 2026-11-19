@@ -1,0 +1,8 @@
+/* TEAM */
+Owner: STREAMLINX LLC
+Site: LocalInternet.online
+Location: Manteca, California, USA
+
+/* SITE */
+Last update: 2026-11-19
+Standards: HTML5, CSS3, WCAG 2.1 AA (goal)

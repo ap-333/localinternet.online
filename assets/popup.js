@@ -1,6 +1,6 @@
 /* Lazy-loaded availability pop-up. Loaded by app.js only when needed. */
 (function(){
-const KEY='li_popup',TEL='tel:+18887105991';
+const KEY='li_popup',TEL='tel:+18889086801';
 const seen=()=>{try{return sessionStorage.getItem(KEY)||localStorage.getItem(KEY+'_until')>Date.now()}catch(e){return false}};
 const mark=()=>{try{sessionStorage.setItem(KEY,'1');localStorage.setItem(KEY+'_until',Date.now()+6048e5)}catch(e){}};
 if(seen())return;
@@ -13,7 +13,7 @@ function build(){
 <div class="lipop-body"><span class="eyebrow">Independent Support</span><h2 id="lipop-t">See what internet is <span class="grad">available at your address</span></h2>
 <p>Enter your ZIP code and a specialist will confirm your options. Free, with no obligation.</p>
 <form class="lipop-f" action="contact.html" method="get"><label for="lipop-zip" class="sr">ZIP code</label><input id="lipop-zip" name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required placeholder="ZIP code" autocomplete="postal-code"><button class="btn" type="submit">See my options ${ic('arrow')}</button></form>
-<a class="lipop-call" href="${TEL}">${ic('phone')} Or call (888) 710-5991</a>
+<a class="lipop-call" href="${TEL}">${ic('phone')} Or call (888) 908-6801</a>
 <p class="lipop-fine">LocalInternet.online is an independent service operated by STREAMLINX LLC. We are not an ISP and are not affiliated with any provider.</p></div>`;
  document.body.appendChild(dlg);
  dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.lipop-x'))close()});

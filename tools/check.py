@@ -49,7 +49,7 @@ for f in pages:
         try: json.loads(blk)
         except Exception as e: err(f, f'invalid JSON-LD: {e}')
     # content signals Google Ads reviewers look for
-    if 'tel:+18889086801' not in t: err(f, 'no click-to-call link')
+    if 'tel:+18882316756' not in t: err(f, 'no click-to-call link')
     if 'privacy.html' not in t or 'terms.html' not in t: err(f, 'footer missing privacy/terms links')
     if 'STREAMLINX LLC' not in t or '534 Mono St' not in t: err(f, 'business name/address missing')
     if re.search(r'lorem ipsum|\bTODO\b|\[CONFIRM|\[ADDRESS|\bundefined\b|\bNaN\b', t): err(f, 'placeholder text found')

@@ -2,7 +2,7 @@
 OWNER = 'STREAMLINX LLC'
 SITE = 'LocalInternet.online'
 EM = 'info@localinternet.online'
-PH = '(888) 908-6801'
+PH = '(888) 231-6756'
 UPDATED = 'November 19, 2026'
 WHO = f'{SITE} (the "Site") is owned and operated by {OWNER} ("{OWNER}", "we", "us" or "our"). {SITE} is an independent support and referral service. We are not an internet service provider (ISP), we have no brand affiliations, and we are not endorsed, sponsored or authorized by any internet provider.'
 
@@ -34,7 +34,7 @@ PAGES['privacy.html'] = ('Privacy Policy', 'lock', 'How STREAMLINX LLC collects,
 ('Children\'s privacy', ['The Site and our services are for adults aged 18 and over. We do not knowingly collect personal information from children under 13 (or under 16 where applicable law requires). If you believe a child has provided us information, contact us and we will delete it.']),
 ('Third-party websites and providers', ['The Site may link to provider websites and other third-party resources. We do not control and are not responsible for their content or privacy practices. Please read their policies before giving them information. Provider and brand names mentioned on the Site belong to their respective owners and are used for identification only.']),
 ('Changes to this policy', ['We may update this Privacy Policy from time to time. The "Last updated" date at the top shows when it last changed. If we make material changes we will post the updated version on the Site, and where the law requires, seek your consent.']),
-('Contact us', [f'{OWNER}, operator of {SITE}<br>Phone: <a href="tel:+18889086801">{PH}</a> · Daily 6:30 AM – 11 PM EST<br>Email: <a href="mailto:{EM}">{EM}</a>'])
+('Contact us', [f'{OWNER}, operator of {SITE}<br>Phone: <a href="tel:+18882316756">{PH}</a> · Daily 6:30 AM – 11 PM EST<br>Email: <a href="mailto:{EM}">{EM}</a>'])
 ])
 
 PAGES['terms.html'] = ('Terms & Conditions', 'doc', 'The terms that govern your use of LocalInternet.online and our independent advisory service.',
@@ -60,7 +60,7 @@ PAGES['terms.html'] = ('Terms & Conditions', 'doc', 'The terms that govern your 
 ('Termination', ['We may suspend or end your access to the Site at any time, with or without notice, if we believe you have violated these Terms or the law. Sections that by their nature should survive termination, including intellectual property, disclaimers, limitation of liability, indemnification and governing law, will survive.']),
 ('Changes to these terms', ['We may revise these Terms from time to time. The "Last updated" date shows the latest version. Your continued use of the Site after changes are posted means you accept the revised Terms.']),
 ('General', ['These Terms and the documents they reference are the entire agreement between you and us about the Site. If any provision is held unenforceable, the rest remains in effect. Our failure to enforce a provision is not a waiver. You may not assign these Terms without our consent; we may assign them to an affiliate or successor.']),
-('Contact us', [f'{OWNER}, operator of {SITE}<br>Phone: <a href="tel:+18889086801">{PH}</a><br>Email: <a href="mailto:{EM}">{EM}</a>'])
+('Contact us', [f'{OWNER}, operator of {SITE}<br>Phone: <a href="tel:+18882316756">{PH}</a><br>Email: <a href="mailto:{EM}">{EM}</a>'])
 ])
 
 PAGES['customer-disclosure.html'] = ('Customer Disclosure', 'id', 'Plain-language disclosures to read before you call us, submit a request or enroll with any provider.',
@@ -76,7 +76,7 @@ PAGES['customer-disclosure.html'] = ('Customer Disclosure', 'id', 'Plain-languag
 ('No obligation', ['Calling us, checking availability or submitting a request does not obligate you to purchase anything. You may end a call, decline an offer or ask us to stop contacting you at any time.']),
 ('Your information and contact preferences', ['We use your information as described in our <a href="privacy.html">Privacy Policy</a>. Calls and texts follow our <a href="telephone-sms-consent.html">Telephone &amp; SMS Consent</a> page. Promotional contact requires your separate opt-in and you may opt out at any time.']),
 ('Third-party names', ['Any provider names or trademarks mentioned belong to their owners and appear for identification only, without affiliation or endorsement. See our <a href="independence-disclosure.html">Independence Disclosure</a>.']),
-('Questions or concerns', [f'Call <a href="tel:+18889086801">{PH}</a> or email <a href="mailto:{EM}">{EM}</a>. For issues with your service, billing or installation, please contact your provider directly.'])
+('Questions or concerns', [f'Call <a href="tel:+18882316756">{PH}</a> or email <a href="mailto:{EM}">{EM}</a>. For issues with your service, billing or installation, please contact your provider directly.'])
 ])
 
 PAGES['independence-disclosure.html'] = ('Independence Disclosure', 'shield', 'A full statement of who we are, who we are not, and how our independence works in practice.',
@@ -108,7 +108,7 @@ PAGES['cookie-notice.html'] = ('Cookie & Tracking Notice', 'cookie', 'What cooki
 ('Do Not Track', ['There is no common standard for how websites should respond to "Do Not Track" signals. Our response to recognized opt-out preference signals is described above.']),
 ('Third-party technologies', ['If we enable analytics or advertising tools, those providers may collect information about your use of the Site and other sites. Their use of information is governed by their own policies. We do not control them.']),
 ('Changes to this notice', ['We may update this notice as our technologies or legal requirements change. The "Last updated" date shows the current version.']),
-('Contact us', [f'Questions about cookies: <a href="mailto:{EM}">{EM}</a> or <a href="tel:+18889086801">{PH}</a>.'])
+('Contact us', [f'Questions about cookies: <a href="mailto:{EM}">{EM}</a> or <a href="tel:+18882316756">{PH}</a>.'])
 ])
 
 PAGES['telephone-sms-consent.html'] = ('Telephone & SMS Consent', 'phone', 'How and when STREAMLINX LLC may call or text you, what you are agreeing to, and how to stop.',
@@ -139,7 +139,7 @@ PAGES['accessibility.html'] = ('Accessibility Statement', 'access', 'Our commitm
 ('Accessibility features', [['A "Skip to content" link at the top of every page.', 'Semantic headings, landmarks and lists to support screen readers.', 'Full keyboard navigation with visible focus indicators, including the menu, forms, pop-up and FAQ.', 'Labelled form fields and clear error and confirmation messages.', 'High-contrast text on dark backgrounds and scalable text.', 'Support for reduced motion: animations are disabled when your device requests it.', 'Decorative graphics are hidden from assistive technology.', 'The pop-up can be closed with the Escape key or its close button and returns focus where you were.']]),
 ('Known limitations', ['Some third-party content or tools we link to may not be fully accessible. We are working to improve and welcome your feedback.']),
 ('Assistive technology and browsers', ['The Site is designed to work with current versions of major browsers and common assistive technologies, including screen readers and screen magnifiers.']),
-('Alternative ways to reach us', [f'You can always do everything on the Site by phone. Call <a href="tel:+18889086801">{PH}</a> daily 6:30 AM – 11 PM EST and a specialist will help, or email <a href="mailto:{EM}">{EM}</a>.']),
+('Alternative ways to reach us', [f'You can always do everything on the Site by phone. Call <a href="tel:+18882316756">{PH}</a> daily 6:30 AM – 11 PM EST and a specialist will help, or email <a href="mailto:{EM}">{EM}</a>.']),
 ('Feedback and requests', ['If you find an accessibility barrier, tell us the page, what you were trying to do and the assistive technology you use. We aim to respond within five business days and to resolve valid issues as soon as reasonably possible.']),
 ('Ongoing efforts', ['We review the Site for accessibility when we add or change content, and test with keyboard and screen reader tools. This statement was last updated on the date shown above.'])
 ])

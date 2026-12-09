@@ -5,7 +5,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 for f in glob.glob('*.html'): os.remove(f)
 OWNER = 'STREAMLINX LLC'
 ADDRESS = '534 Mono St, Manteca, CA 95337-9051'
-PH = '(888) 908-6801'; TEL = 'tel:+18889086801'; EM = 'info@localinternet.online'
+PH = '(888) 231-6756'; TEL = 'tel:+18882316756'; EM = 'info@localinternet.online'
 
 # ---------- icon sprite (original line icons) ----------
 ICONS = {
@@ -87,10 +87,10 @@ def canon(fn): return SITE_URL + '/' if fn == 'index.html' else f'{SITE_URL}/{fn
 def strip_tags(t): return re.sub(r'<[^>]+>', '', t).replace('&amp;', '&')
 def ld_json(fn, title, desc):
     org = {'@type': 'Organization', '@id': SITE_URL + '/#org', 'name': 'LocalInternet.online', 'legalName': OWNER, 'url': SITE_URL + '/',
-           'logo': SITE_URL + '/assets/icon-512.png', 'telephone': '+1-888-908-6801', 'email': EM,
+           'logo': SITE_URL + '/assets/icon-512.png', 'telephone': '+1-888-231-6756', 'email': EM,
            'description': 'Independent internet advisory service. Not an ISP; no provider affiliations.',
            'address': {'@type': 'PostalAddress', 'streetAddress': '534 Mono St', 'addressLocality': 'Manteca', 'addressRegion': 'CA', 'postalCode': '95337-9051', 'addressCountry': 'US'},
-           'contactPoint': {'@type': 'ContactPoint', 'telephone': '+1-888-908-6801', 'contactType': 'customer service', 'areaServed': 'US', 'availableLanguage': 'English'}}
+           'contactPoint': {'@type': 'ContactPoint', 'telephone': '+1-888-231-6756', 'contactType': 'customer service', 'areaServed': 'US', 'availableLanguage': 'English'}}
     site = {'@type': 'WebSite', '@id': SITE_URL + '/#website', 'url': SITE_URL + '/', 'name': 'LocalInternet.online', 'publisher': {'@id': SITE_URL + '/#org'}, 'inLanguage': 'en-US'}
     g = [org, site, {'@type': 'WebPage', '@id': canon(fn) + '#page', 'url': canon(fn), 'name': title, 'description': desc, 'isPartOf': {'@id': SITE_URL + '/#website'}, 'about': {'@id': SITE_URL + '/#org'}, 'inLanguage': 'en-US'}]
     if fn != 'index.html':
@@ -232,7 +232,7 @@ aud = f'''<section><div class="wrap"><div class="grid"><div class="card rv"><div
 
 band = f'''<section style="padding-block:40px"><div class="wrap"><div class="band rv"><h2>Not sure which internet plan is right for you?</h2><p class="sub">Talk to an independent specialist. Free, friendly and no obligation.</p><div class="cta"><a class="btn lg pulse" style="background:#fff" href="{TEL}">{I("phone")} Call {PH}</a><a class="btn lg ghost" href="#contact">Or check online {I("arrow")}</a></div></div></div></section>'''
 faqs = f'''<section id="faq"><div class="wrap" style="max-width:880px"><div class="center rv"><span class="eyebrow">FAQ</span><h2>Questions, <span class="grad">answered.</span></h2><p class="sub">&nbsp;</p></div>{faq_html()}</div></section>'''
-page('index.html', 'LocalInternet.online | Independent Internet Advisory', 'Independent help finding internet options at your address. Call (888) 908-6801.', hero + marquee + stats + indep + how_work + steps + plans + why + form + aud + band + faqs)
+page('index.html', 'LocalInternet.online | Independent Internet Advisory', 'Independent help finding internet options at your address. Call (888) 231-6756.', hero + marquee + stats + indep + how_work + steps + plans + why + form + aud + band + faqs)
 
 # ---------- service pages ----------
 def svc(fn, t, sub, icon, pts):
@@ -257,7 +257,7 @@ inner('about.html', 'About Us', 'An independent advisory service focused on hone
 inner('customer-assistance.html', 'Customer Assistance', 'Questions about your request, a call you received, or your information? We can help.', 'headset', f'<h2>How we can help</h2><ul class="ticks"><li>Questions about an availability request you made</li><li>Updating or deleting your contact information</li><li>Opting out of calls or texts</li><li>Accessibility support</li></ul><h2>Important</h2><p>Because we are an independent service, we cannot see or change your account, bill or service with any internet provider. For those issues, contact your provider directly using the details on your bill.</p><h2>Contact us</h2><p>Phone: <a href="{TEL}">{PH}</a> · Daily 6:30 AM – 11 PM EST<br>Email: <a href="mailto:{EM}">{EM}</a></p>')
 inner('enrollment-guidance.html', 'Enrollment Guidance', 'What to expect if you decide to sign up with a provider.', 'handshake', '<h2>Step by step</h2><ul class="ticks"><li><strong>Confirm your address.</strong> We verify which providers serve you.</li><li><strong>Compare options.</strong> Review speeds, terms and what the provider discloses.</li><li><strong>Review the terms.</strong> Check price, contract length, fees and equipment before agreeing.</li><li><strong>Enroll and schedule.</strong> Complete sign-up and installation with the provider you chose.</li></ul><h2>Good to know</h2><ul class="ticks"><li>You are never obligated to enroll</li><li>Your agreement is with the provider, not with us</li><li>Ask for prices and fees in writing before you agree</li></ul>')
 inner('faq.html', 'Frequently Asked Questions', 'Straight answers about how we work.', 'spark', faq_html())
-page('contact.html', 'Contact | LocalInternet.online', 'Call (888) 908-6801 or check availability online.', phero('Contact Us', 'Call us or send your address and a specialist will confirm your options.', 'phone') + f'<section style="padding-top:30px"><div class="wrap formwrap"><div class="rv l">{form_html()}</div><aside class="facts rv r"><h3>Talk to a person</h3><p style="font:700 1.8rem Space Grotesk;margin:8px 0"><a href="{TEL}">{PH}</a></p><dl><dt>Hours</dt><dd>Daily 6:30 AM – 11 PM EST</dd><dt>Email</dt><dd><a href="mailto:{EM}">{EM}</a></dd></dl>{DISC()}</aside></div></section>')
+page('contact.html', 'Contact | LocalInternet.online', 'Call (888) 231-6756 or check availability online.', phero('Contact Us', 'Call us or send your address and a specialist will confirm your options.', 'phone') + f'<section style="padding-top:30px"><div class="wrap formwrap"><div class="rv l">{form_html()}</div><aside class="facts rv r"><h3>Talk to a person</h3><p style="font:700 1.8rem Space Grotesk;margin:8px 0"><a href="{TEL}">{PH}</a></p><dl><dt>Hours</dt><dd>Daily 6:30 AM – 11 PM EST</dd><dt>Email</dt><dd><a href="mailto:{EM}">{EM}</a></dd></dl>{DISC()}</aside></div></section>')
 page('404.html', 'Page not found | LocalInternet.online', 'Page not found.', phero('Page not found', 'The page you wanted does not exist.', 'compass'))
 
 # ---------- legal ----------
@@ -337,7 +337,7 @@ _defs = '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="
 open('assets/og-image.svg', 'w').write(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">{_defs}<rect width="1200" height="630" fill="#05060f"/><circle cx="180" cy="80" r="420" fill="url(#b1)"/><circle cx="1080" cy="560" r="440" fill="url(#b2)"/>
 <g transform="translate(80 90) scale(3.2)">{_mk(1, 0)}</g><text x="80" y="330" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="78" fill="#ffffff">LocalInternet<tspan fill="#22d3ee" font-weight="400">.online</tspan></text>
 <text x="80" y="410" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="48" fill="#cfd6f7">Better internet starts closer.</text><text x="80" y="480" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#9aa3c7">Independent support · Not an ISP · No provider affiliations</text>
-<rect x="80" y="520" width="440" height="64" rx="32" fill="url(#g)"/><text x="300" y="562" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="30" fill="#05060f">Call (888) 908-6801</text></svg>''')
+<rect x="80" y="520" width="440" height="64" rx="32" fill="url(#g)"/><text x="300" y="562" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="30" fill="#05060f">Call (888) 231-6756</text></svg>''')
 open('assets/app-icon.svg', 'w').write(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">{_defs}<rect width="512" height="512" fill="#0b0d1f"/><circle cx="256" cy="256" r="230" fill="url(#b1)"/><g transform="translate(96 96) scale(8)">{_mk(1, 0)}</g></svg>''')
 
 def minify_css(t):
